@@ -3781,6 +3781,7 @@ try { const sim = new URLSearchParams(location.search).get('sim'); if (sim ? sim
   { let es = null;
     addEventListener('pointerdown', e => {
       if (menuEl || !e.isPrimary || e.pointerType === 'mouse' || !P || !current || (typeof overlay !== 'undefined' && overlay) || uiTop() !== 'none') return;
+      if (e.target.closest && e.target.closest('.shpn-rail, .shpn-rtg')) return;   // the Smart Home Pros side bar (its apps can be dragged) is not the page edge
       const sl = Math.max(0, current.layer.getBoundingClientRect().left);
       if (e.clientX > sl + 22 || e.clientX < 0) return;
       es = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId, on: null }; e.stopPropagation();
